@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  docassemble:
+    image: jhpyle/docassemble
+    container_name: docassemble
+    restart: always
+    environment:
+      - DOCKERHOST=127.0.0.1
+    volumes:
+      - docassemble_data:/usr/share/docassemble/files
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: docassemble-tunnel
+    restart: always
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=eyJhIjoiNWQzNzlmMTYyMzdhYWMwYzc5YWNhZTlkYmQ1M2ZjNzgiLCJ0IjoiZjQ2OTlmZjAtMTAzNC00YjNmLWJkNDAtYjdhODhiYzlkZGQ3IiwicyI6Ik5UY3lOekpqWkRrdE5HRmlOUzAwWTJFeUxXSTRNREF0TURNNFpUazVaak13WWpJMiJ9
+    depends_on:
+      - docassemble
