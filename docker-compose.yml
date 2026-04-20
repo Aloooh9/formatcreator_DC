@@ -19,3 +19,5 @@ services:
       - TUNNEL_TOKEN=eyJhIjoiNWQzNzlmMTYyMzdhYWMwYzc5YWNhZTlkYmQ1M2ZjNzgiLCJ0IjoiZjQ2OTlmZjAtMTAzNC00YjNmLWJkNDAtYjdhODhiYzlkZGQ3IiwicyI6Ik5UY3lOekpqWkRrdE5HRmlOUzAwWTJFeUxXSTRNREF0TURNNFpUazVaak13WWpJMiJ9
     depends_on:
       - docassemble
+volumes:
+  docassemble_data:
